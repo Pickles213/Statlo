@@ -1,0 +1,29 @@
+html, body, #root {
+  background: #f5f5f2;
+}
+
+a:focus-visible,
+button:focus-visible,
+[role="button"]:focus-visible,
+[role="tab"]:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid #2368a5;
+  outline-offset: 2px;
+}
+
+@media (hover: hover) {
+  a, [role="button"], [role="tab"] {
+    transition: background-color 140ms ease-out, filter 140ms ease-out;
+  }
+
+  a:hover, [role="button"]:not([aria-disabled="true"]):hover, [role="tab"]:hover {
+    filter: brightness(0.97);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  a, [role="button"], [role="tab"] {
+    transition: none;
+  }
+}

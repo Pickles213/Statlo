@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Statlo — Design preview</title>
+  <link rel="icon" href="assets/icon.png">
+  <style>
+    @font-face { font-family: Inter; src: url("assets/fonts/InterVariable.ttf"); font-weight: 100 900; font-display: swap; }
+    @font-face { font-family: Plex; src: url("assets/fonts/IBMPlexMono-Regular.ttf"); font-display: swap; }
+    @font-face { font-family: Departure; src: url("assets/fonts/DepartureMono-Regular.otf"); font-display: swap; }
+    :root {
+      --paper: #f5f5f2;
+      --panel: #f1f1ee;
+      --raised: #fbfbf8;
+      --ink: #4f4d4c;
+      --body: #646261;
+      --faint: #8e8c8b;
+      --line: #e7e7e3;
+      --blue: #a8c9e4;
+      --frame: inset 0 0 .4px 1.5px #ffffff59, inset 0 2px #fff, 0 0 2px #0004, 0 0 0 4px #e8e7e652;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 91px; }
+    body { margin: 0; color: var(--body); background: var(--paper); font: 460 15px/1.45 Inter, Arial, sans-serif; }
+    a { color: inherit; text-decoration: none; }
+    a:focus-visible, summary:focus-visible { outline: 2px solid #2368a5; outline-offset: 3px; }
+    img { display: block; max-width: 100%; }
+    h1, h2, h3, p { margin: 0; }
+    h2 { font-size: 40px; line-height: 1.15; font-weight: 400; color: var(--ink); }
+    h3 { font-weight: 500; color: var(--ink); }
+    .faint { color: var(--faint); }
+    .eyebrow { font: 400 11px/1.5 Plex, monospace; letter-spacing: .12em; }
+    .wide { width: min(100%, 1440px); margin: 0 auto; }
+    .container { width: min(100%, 1100px); margin: 0 auto; padding-inline: 24px; }
+    .header { position: fixed; top: 0; width: 100%; z-index: 201; color: var(--raised); background: #f5f5f214; border-bottom: 1px solid #ffffff26; backdrop-filter: blur(16px); }
+    .header.paper { color: #171717; background: var(--paper); border-color: var(--line); }
+    .header .wide { height: 90px; padding-inline: 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .brand { display: inline-flex; gap: 8px; align-items: center; font: 400 19px Georgia, serif; white-space: nowrap; }
+    .brand svg { flex: none; }
+    nav, .nav-links, .actions { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+    .nav-links { gap: 2px; padding: 2px; border: 1px solid #ffffff38; border-radius: 9px; background: #ffffff1c; }
+    .nav-links a { padding: 9px 12px; border-radius: 7px; }
+    .nav-links a:hover { background: #a4a4a430; }
+    .key { min-height: 41px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 5px 12px; border: 1px solid #2020201a; border-radius: 8px; background: var(--paper); color: #171717; box-shadow: inset 0 2px #fff, 0 2px 3px #0001; transition: background-color .14s ease-out; }
+    .key:hover { background: #ededea; }
+    .key.dark, .paper .nav-key { background: linear-gradient(#4b4b4b, #303030); border-color: #383838; color: #fff; box-shadow: inset 0 2px #ffffff3d, 0 3px 4px #0003; }
+    .key.glass { color: var(--raised); background: #ffffff1c; border-color: #ffffff59; box-shadow: none; }
+    .hero { position: relative; height: 900px; background: #1a6fd1 url("assets/scenes/opening.png") center / 100% 100% no-repeat; color: white; overflow: hidden; }
+    .hero .wide { padding: 182px 54px 0; }
+    .hero-copy { max-width: 570px; }
+    .hero .eyebrow { margin-bottom: 16px; color: #ffffffe3; }
+    h1 { font-size: 46px; font-weight: 400; line-height: 1.08; }
+    .hero-support { max-width: 465px; margin-top: 20px; color: #ffffffe6; font-size: 16px; }
+    .hero .actions { margin-top: 24px; }
+    .notices { position: absolute; top: 47.8%; left: 66%; display: grid; justify-items: start; gap: 7px; }
+    .notice { display: flex; align-items: center; gap: 7px; padding: 6px 9px; border: 1px solid #d1e4c95c; border-radius: 8px; background: #254e40ee; color: #f1f4e6; font-size: 12px; }
+    .notice::before { content: ""; width: 6px; height: 6px; background: #b5db90; }
+    .notice + .notice::before { background: #fae795; }
+    .edge { pointer-events: none; position: absolute; bottom: -1px; left: 0; width: 100%; height: 70px; }
+    .edge.top { top: -1px; bottom: auto; }
+    .overview { padding-top: 90px; padding-bottom: 56px; }
+    .center { text-align: center; max-width: 620px; margin-inline: auto; }
+    .center > * + * { margin-top: 14px; }
+    .frame { padding: 12px; border-radius: 16px; border: 1px solid #e8e7e6; background: var(--panel); box-shadow: var(--frame); }
+    .overview .frame { margin-top: 39px; }
+    .mount { border: 1px solid var(--line); border-radius: 10px; background: var(--paper); overflow: hidden; }
+    .toolbar { display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; align-items: center; min-height: 54px; border-bottom: 1px solid var(--line); padding: 8px 16px; color: var(--ink); }
+    .badge { font-size: 12px; padding: 4px 8px; border: 1px solid var(--line); border-radius: 100px; background: var(--raised); box-shadow: inset 0 1px #fff; }
+    .instrument { min-height: 502px; padding: 36px; display: grid; grid-template-columns: 58% 42%; align-items: center; }
+    .sheet { min-width: 0; border-radius: 12px; border: 1px solid var(--line); background: var(--raised); box-shadow: inset 0 1px #fff, 0 10px 24px #2623230b; padding: 18px; }
+    .sheet h3 { margin: 8px 0 12px; font-size: 21px; font-weight: 400; }
+    .metric { display: block; font-size: 54px; line-height: 1.3; color: #171717; }
+    .metric small { font-size: 32px; }
+    .bar { margin: 18px 0; height: 8px; background: #eaf0e4; border-radius: 3px; }
+    .bar::before { content: ""; display: block; width: 27%; height: 100%; background: #8ebd72; border-radius: 3px; }
+    .formula { display: block; padding-top: 10px; border-top: 1px solid var(--line); font: 14px/1.5 Plex, monospace; color: var(--ink); }
+    table { width: 100%; border-spacing: 0; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; font: 13px Plex, monospace; }
+    th, td { padding: 12px 10px; border-bottom: 1px solid var(--line); text-align: right; }
+    th:first-child, td:first-child { text-align: left; }
+    thead { background: var(--panel); }
+    tbody tr:last-child td { border-bottom: 0; }
+    .selected { background: #eaf0e4; color: #477745; }
+    .selection { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .selection p { background: var(--panel); border-radius: 8px; flex: 1; padding: 6px 10px; font-size: 12px; }
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; margin-top: 32px; }
+    .steps div { border-top: 1px solid var(--line); padding-top: 12px; }
+    .steps h3 { font-size: 15px; margin-bottom: 5px; }
+    .chapter { padding-block: 96px; display: grid; grid-template-columns: 340px minmax(0, 1fr); align-items: center; gap: 78px; border-top: 1px solid var(--line); }
+    .chapter.reverse { grid-template-columns: minmax(0, 1fr) 340px; }
+    .chapter.reverse .chapter-copy { grid-column: 2; grid-row: 1; }
+    .chapter h2 { font-size: 36px; line-height: 1.12; margin: 16px 0; }
+    .disclosures { display: grid; gap: 8px; margin-top: 32px; }
+    details { background: #ffffff99; border: 1px solid #00000019; border-radius: 10px; overflow: hidden; }
+    summary { display: flex; gap: 12px; align-items: center; min-height: 46px; color: var(--ink); padding: 8px 16px; font-size: 14px; cursor: pointer; list-style: none; }
+    summary::after { content: "+"; margin-left: auto; font-size: 17px; }
+    details[open] summary::after { content: "−"; }
+    details a { display: inline-block; margin: 0 16px 12px; text-decoration: underline; }
+    .chart { display: grid; gap: 11px; padding: 22px 0; font: 12px Plex, monospace; }
+    .chart-row { display: grid; grid-template-columns: 65px minmax(0, 1fr) 76px; gap: 8px; align-items: center; }
+    .track { display: block; height: 8px; border-radius: 3px; background: var(--line); }
+    .track i { display: block; width: var(--fill); height: 100%; border-radius: 3px; background: #477745; }
+    .examples { padding-block: 64px; }
+    .books { display: flex; justify-content: center; flex-wrap: wrap; gap: 24px; margin-top: 32px; padding: 24px; background: repeating-linear-gradient(0deg, transparent 0 79px, #e7e7e3 79px 80px), repeating-linear-gradient(90deg, transparent 0 79px, #e7e7e3 79px 80px); }
+    .book { flex: 0 1 270px; }
+    .book article { height: 100%; padding: 13px; background: var(--raised); border-left: 4px solid var(--line); border-radius: 6px; }
+    .book h3 { font-size: 22px; line-height: 1.18; min-height: 2.36em; font-weight: 400; margin: 9px 0; }
+    .book img { width: 100%; aspect-ratio: 1.2; object-fit: cover; border-radius: 3px; margin: 10px 0; }
+    .demonstration { position: relative; padding-block: 108px; color: #ffffffdf; background: #1a6fd1 url("assets/scenes/demonstration.png") center / cover; overflow: hidden; }
+    .demonstration h2 { color: #fff; }
+    .demonstration .sheet { color: var(--body); }
+    .demonstration .frame { margin: 26px auto 0; }
+    .discovery { padding-block: 108px; }
+    .discovery h2 { font-size: 32px; }
+    .puzzle { margin: 54px auto 0; max-width: 874px; display: grid; gap: 11px; text-align: center; font: 26px/36px Departure, monospace; letter-spacing: .3em; color: var(--faint); }
+    mark { padding: 3px 2px; color: var(--ink); background: transparent; outline: 2px solid var(--blue); border-radius: 5px; }
+    .compact-puzzle { display: none; }
+    .closing { padding-block: 80px 94px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 350px); align-items: center; gap: 80px; border-top: 1px solid var(--line); }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 24px; margin-top: 36px; }
+    .footer-links div { display: grid; gap: 9px; min-width: 130px; }
+    .footer-links a:hover { text-decoration: underline; }
+    .closing-art { height: 449px; padding: 12px; display: flex; align-items: end; border-radius: 8px; background: #477745 url("assets/scenes/closing.png") center / cover; }
+    .frosted { width: 100%; padding: 16px; border-radius: 8px; background: #224f3bbb; color: white; backdrop-filter: blur(25px); }
+    .frosted p { font-size: 24px; line-height: 1.15; margin-bottom: 12px; }
+    .credit { position: relative; padding: 12px 20px; background: #b1d784; color: #345c32; text-align: center; font-size: 12px; }
+    .credit img { position: absolute; top: -60px; left: 0; width: 100%; height: 61px; }
+    @media (max-width: 999px) {
+      .header .wide { height: 64px; padding-inline: 16px; }
+      .nav-key { display: none; }
+      .nav-links a { padding-inline: 7px; font-size: 13px; }
+      .hero { height: 760px; }
+      .hero .wide { padding-top: 114px; }
+      .notices { left: 58%; }
+    }
+    @media (max-width: 919px) {
+      h2 { font-size: 32px; }
+      .overview { padding-block: 54px 38px; }
+      .instrument, .steps, .chapter, .chapter.reverse, .closing { grid-template-columns: minmax(0, 1fr); }
+      .instrument { min-height: 0; gap: 12px; padding: 12px; }
+      .steps { gap: 18px; }
+      .chapter, .chapter.reverse { gap: 28px; padding-block: 52px; }
+      .chapter.reverse .chapter-copy { grid-column: auto; }
+      .chapter h2 { font-size: 28px; }
+      .puzzle { display: none; }
+      .compact-puzzle { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; max-width: 400px; margin: 36px auto 0; font: 15px/22px Departure, monospace; letter-spacing: .12em; }
+      .closing { gap: 36px; padding-top: 56px; }
+      .closing > .frame { width: min(100%, 350px); justify-self: center; }
+      .edge { height: 37px; }
+    }
+    @media (max-width: 599px) {
+      .hero { height: 690px; background-image: url("assets/scenes/opening-mobile.png"); }
+      .hero .wide { padding: 114px 22px 0; }
+      h1 { font-size: 35px; line-height: 39px; }
+      .notices { top: 61%; left: 19%; }
+      .hero .key.glass { background: #15568d96; }
+      .hero .key.glass span { display: none; }
+      .brand { font-size: 17px; }
+      .nav-links a { font-size: 12px; padding-inline: 5px; }
+      .closing-art { height: auto; aspect-ratio: 326 / 451; }
+    }
+    @media (max-width: 379px) {
+      h1 { font-size: 32px; line-height: 36px; }
+      .hero .eyebrow { font-size: 10px; letter-spacing: .105em; }
+      .hero-support { font-size: 15px; line-height: 21px; }
+      .hero .actions { gap: 8px; }
+      .hero .key { font-size: 13px; padding-inline: 10px; }
+      .hero .key span { display: none; }
+    }
+    @media (max-width: 359px) {
+      .hero { height: 760px; }
+      .hero .wide { padding-top: 104px; }
+      .notices { top: 62%; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .key { transition: none; } }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="wide">
+      <a class="brand" href="#home" aria-label="Statlo home">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M2 2h20v2h2v16h-2v2H2v-2H0V4h2zm1 2v16h18V4zm2 10h3v4H5zm5-4h3v8h-3zm5-4h3v12h-3z"/></svg>
+        Statlo
+      </a>
+      <nav aria-label="Main">
+        <div class="nav-links">
+          <a href="#activities">Activities</a><a href="http://localhost:8081/history">History</a>
+        </div>
+        <a class="key nav-key" href="http://localhost:8081/activity/1">Open a calculator <span aria-hidden="true">→</span></a>
+      </nav>
+    </div>
+  </header>
+  <main id="home">
+    <section class="hero" aria-labelledby="opening-title">
+      <div class="wide">
+        <div class="hero-copy">
+          <p class="eyebrow">MATH 14 / ENGINEERING DATA ANALYSIS</p>
+          <h1 id="opening-title">Engineering statistics,<br>step by step.</h1>
+          <p class="hero-support">Work through probability, sampling, and estimation with six Python-powered calculators and clear, worked results.</p>
+          <div class="actions">
+            <a class="key" href="#activities">Explore activities <span aria-hidden="true">→</span></a>
+            <a class="key glass" href="#workspace">See how it works <span aria-hidden="true">↓</span></a>
+          </div>
+        </div>
+      </div>
+      <div class="notices"><p class="notice">Sample dataset · 200 observations</p><p class="notice">Joint probability · 27%</p></div>
+      <img class="edge" src="assets/scenes/paper-edge.png" alt="">
+    </section>
+    <section class="container overview" id="workspace">
+      <div class="center">
+        <p class="eyebrow">THE WORKSPACE</p>
+        <h2>From raw data to a worked answer.<br><span class="faint">See each step along the way.</span></h2>
+      </div>
+      <div class="frame">
+        <div class="mount">
+          <div class="toolbar">Joint Probability Table <span class="badge">Sample dataset</span></div>
+          <div class="instrument">
+            <section class="sheet">
+              <p class="eyebrow">PROBLEM INPUTS</p>
+              <h3>Frequency table</h3>
+              <table>
+                <thead><tr><th scope="col">Device</th><th scope="col">CpE</th><th scope="col">IT</th></tr></thead>
+                <tbody><tr><td>Laptop</td><td class="selected">54</td><td>66</td></tr><tr><td>Desktop</td><td>30</td><td>22</td></tr><tr><td>Tablet</td><td>10</td><td>18</td></tr></tbody>
+              </table>
+              <div class="selection"><p>Selected row<br>Laptop</p><p>Selected column<br>CpE</p></div>
+            </section>
+            <section class="sheet">
+              <p>Joint probability</p>
+              <span class="metric">27<small>%</small></span>
+              <p>Laptop and CpE</p>
+              <div class="bar" aria-hidden="true"></div>
+              <p class="eyebrow">FAVORABLE ÷ TOTAL</p>
+              <span class="formula">54 ÷ 200 = 0.27</span>
+            </section>
+          </div>
+        </div>
+      </div>
+      <div class="steps">
+        <div><h3>Enter your data</h3><p>Start with an example or enter your own counts, probabilities, and sample values.</p></div>
+        <div><h3>Calculate with Python</h3><p>The local Python engine validates your inputs and runs the calculation.</p></div>
+        <div><h3>Review the result</h3><p>Read the chart and worked formulas, then revisit the result in History or export it as a PDF.</p></div>
+      </div>
+    </section>
+    <div class="container" id="activities">
+      <section class="chapter">
+        <div class="chapter-copy">
+          <p class="eyebrow">LECTURE 06</p>
+          <h2>Start with a table. <span class="faint">Find what the counts tell you.</span></h2>
+          <p>Work from counts or joint probabilities to compare categories, read marginals, and check independence.</p>
+          <div class="disclosures">
+            <details><summary><span class="eyebrow">01</span> Joint probability</summary><a href="http://localhost:8081/activity/1">Open Activity 01 →</a></details>
+            <details><summary><span class="eyebrow">02</span> Joint distribution</summary><a href="http://localhost:8081/activity/2">Open Activity 02 →</a></details>
+          </div>
+        </div>
+        <div class="frame"><div class="sheet"><h3>Marginal probability</h3><div class="chart">
+          <div class="chart-row">Laptop <span class="track"><i style="--fill:100%"></i></span>0.6000</div>
+          <div class="chart-row">Desktop <span class="track"><i style="--fill:43.3%"></i></span>0.2600</div>
+          <div class="chart-row">Tablet <span class="track"><i style="--fill:23.3%"></i></span>0.1400</div>
+        </div></div></div>
+      </section>
+      <section class="chapter reverse">
+        <div class="chapter-copy">
+          <p class="eyebrow">LECTURE 07</p>
+          <h2>Look at more than one sample. <span class="faint">See the pattern across them.</span></h2>
+          <p>List the possible samples or use the Central Limit Theorem to look at the distribution of a sample mean.</p>
+          <div class="disclosures">
+            <details><summary><span class="eyebrow">03</span> Sampling</summary><a href="http://localhost:8081/activity/3">Open Activity 03 →</a></details>
+            <details><summary><span class="eyebrow">04</span> Central Limit Theorem</summary><a href="http://localhost:8081/activity/4">Open Activity 04 →</a></details>
+          </div>
+        </div>
+        <div class="frame"><div class="sheet"><h3>Sampling distribution</h3>
+          <svg viewBox="0 0 340 148" width="100%" role="img" aria-label="Normal distribution with the central interval shaded">
+            <path d="M20 126H320" stroke="#b9bbb0"/>
+            <path d="M130 126V68Q170 22 210 68V126Z" fill="#a8c9e4"/>
+            <path d="M20 126C96 126 104 122 126 79S167 17 185 48S220 123 255 125L320 126" fill="none" stroke="#2368a5" stroke-width="2"/>
+          </svg>
+          <p class="eyebrow">STANDARD ERROR · 1.50</p>
+        </div></div>
+      </section>
+      <section class="chapter">
+        <div class="chapter-copy">
+          <p class="eyebrow">LECTURE 08</p>
+          <h2>Estimate what you need. <span class="faint">Show the uncertainty with it.</span></h2>
+          <p>Use sample statistics to estimate a mean or proportion, find a margin of error, and build confidence intervals.</p>
+          <div class="disclosures">
+            <details><summary><span class="eyebrow">05</span> Point estimation</summary><a href="http://localhost:8081/activity/5">Open Activity 05 →</a></details>
+            <details><summary><span class="eyebrow">06</span> Confidence intervals</summary><a href="http://localhost:8081/activity/6">Open Activity 06 →</a></details>
+          </div>
+        </div>
+        <div class="frame"><div class="sheet"><h3>Confidence intervals</h3><div class="chart">
+          <div class="chart-row">90% <span class="track"><i style="--fill:64%;margin-inline:auto;background:#a8c9e4"></i></span>27.82–29.38</div>
+          <div class="chart-row">95% <span class="track"><i style="--fill:76%;margin-inline:auto;background:#5d93b6"></i></span>27.67–29.53</div>
+          <div class="chart-row">99% <span class="track"><i style="--fill:100%;background:#2368a5"></i></span>27.37–29.83</div>
+        </div></div></div>
+      </section>
+    </div>
+    <section class="container examples">
+      <div class="center"><h2>Work through an example.</h2><p>Start with a class dataset and see how the Central Limit Theorem applies to it.</p></div>
+      <div class="books">
+        <a class="book frame" href="http://localhost:8081/activity/4?example=electricity"><article><p class="eyebrow">LECTURE 07</p><h3>Electricity consumption</h3><img src="assets/scenes/electricity.png" alt=""><p>Open example →</p></article></a>
+        <a class="book frame" href="http://localhost:8081/activity/4?example=jeepney"><article><p class="eyebrow">LECTURE 07</p><h3>Jeepney travel time</h3><img src="assets/scenes/travel.png" alt=""><p>Open example →</p></article></a>
+      </div>
+    </section>
+    <section class="demonstration">
+      <img class="edge top" src="assets/scenes/paper-edge-top.png" alt="">
+      <div class="container">
+        <div class="center"><h2>Follow the calculation.<br>Then try your own data.</h2><p>See how Activity 01 turns a table of device counts into a joint probability.</p></div>
+        <div class="frame"><div class="sheet"><p class="eyebrow">FAVORABLE ÷ TOTAL</p><span class="metric">27<small>%</small></span><span class="formula">54 ÷ 200 = 0.27</span><p>54 of the 200 observations match both selected categories.</p></div></div>
+      </div>
+      <img class="edge" src="assets/scenes/paper-edge.png" alt="">
+    </section>
+    <section class="container discovery">
+      <div class="center"><h2>Find the terms you’ll put to work.</h2><p>Probability, sampling, estimation, and confidence intervals come together across six activities.</p></div>
+      <div class="puzzle" aria-hidden="true">
+        <span>KMLQWXUTVBNJSGRDHFEACPZ</span><span>LDS<mark>PROBABILITY</mark>TEGXQPFH</span>
+        <span>MQYNRGSCZTBVKEWPLHAXJUO</span><span>KVZWELN<mark>SAMPLING</mark>XDNQTVL</span>
+        <span>FQNLACURYVGHTPEZJMXSKWR</span><span>MXJWH<mark>ESTIMATION</mark>GNZKFBQ</span>
+        <span>TLDRYCWGFBEQKHSZPVUNMA</span><span>PXVMRKB<mark>CONFIDENCE</mark>GQZHT</span>
+      </div>
+      <div class="compact-puzzle" aria-hidden="true"><mark>PROBABILITY</mark><mark>SAMPLING</mark><mark>ESTIMATION</mark><mark>CONFIDENCE</mark></div>
+    </section>
+  </main>
+  <footer>
+    <div class="container closing">
+      <div>
+        <h2>Bring your next problem.<br><span class="faint">Work through it step by step.</span></h2>
+        <div class="footer-links"><div><p class="eyebrow">STUDY</p><a href="#activities">All activities</a><a href="http://localhost:8081/activity/4">Central Limit Theorem</a><a href="http://localhost:8081/activity/6">Confidence intervals</a></div><div><p class="eyebrow">WORKSPACE</p><a href="http://localhost:8081/history">Saved solutions</a></div></div>
+      </div>
+      <div class="frame"><div class="closing-art"><div class="frosted"><p>Ready to solve a problem?</p><a class="key" href="#activities">Explore activities →</a></div></div></div>
+    </div>
+    <div class="credit"><img src="assets/scenes/grass-edge.png" alt="">Johana Ingrid B. Calingasan · BSCpE 3-2</div>
+  </footer>
+  <script>
+    const header = document.querySelector('.header');
+    const hero = document.querySelector('.hero');
+    const updateHeader = () => header.classList.toggle('paper', hero.getBoundingClientRect().bottom <= header.offsetHeight + 20);
+    window.addEventListener('scroll', updateHeader, { passive: true });
+    window.addEventListener('resize', updateHeader);
+    updateHeader();
+  </script>
+</body>
+</html>

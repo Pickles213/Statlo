@@ -1,0 +1,38 @@
+{
+  "expo": {
+    "name": "Statlo",
+    "slug": "math14-lab",
+    "scheme": "math14lab",
+    "version": "2.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "backgroundColor": "#f5f5f2",
+    "web": {
+      "bundler": "metro",
+      "favicon": "./assets/icon.png"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "edu.cvsu.math14lab"
+    },
+    "android": {
+      "package": "edu.cvsu.math14lab"
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/splash.png",
+          "resizeMode": "contain",
+          "backgroundColor": "#f5f5f2",
+          "imageWidth": 190
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": false
+    },
+    "icon": "./assets/icon.png"
+  }
+}
